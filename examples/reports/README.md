@@ -18,7 +18,7 @@ The program is called `-before` with the old code, `-checkout` with the code as 
 
 ## Results
 
-Unmodified F´ ea3fc9362f0 on macOS (arm64). Three numbers stand for 1, 2 and 3 cores. Without the defect all counts are 0. The last two lines have a note below.
+Unmodified F´ ea3fc9362f0. The counts and first seeds were the same on macOS and on Ubuntu 26.04 with g++ 15.2, both on arm64. The two columns about threads are from macOS. Three numbers stand for 1, 2 and 3 cores. Without the defect all counts are 0. The last two lines have a note below.
 
 | Report | What goes wrong | First seed | Failures of 2,000 | Real threads, of 2,000 | Thread sanitizer names the place | Needs this library |
 |---|---|---|---|---|---|---|
@@ -112,4 +112,4 @@ seed 69: exit code 1, end="exit"
 - #5906 runs without the WebAssembly interpreter, which needs Rust. The defect is in the C++ code around it, and `5906/cargo` puts a stub in its place.
 - `before.sh` of #3888, #3993, #5198 and #5651 (`5651-tlm`) takes back later changes to the same files as well.
 - In #3888 another 8, 316 and 237 runs fail in another way, nearly all with the same assertion before the first connection is lost.
-- Seeds belong to an executable. Another host or another version of F´ may need other seeds. Linux was not tried.
+- Seeds belong to an executable. Another version of F´, or a host where a test makes other calls, may need other seeds. x86 was not tried.
