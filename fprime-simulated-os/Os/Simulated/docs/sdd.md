@@ -92,7 +92,7 @@ Deployments also call the host directly. `Host.cpp` defines the following functi
 
 Function | Behavior
 -------- | --------
-`clock_gettime`, `gettimeofday`, `time` | Virtual time with a resolution of 1 us, from 2026-01-01T00:00:00Z. All clocks show the same time.
+`clock_gettime`, `gettimeofday`, `time`, and with them the clocks of `std::chrono` | Virtual time with a resolution of 1 us, from 2026-01-01T00:00:00Z. All clocks show the same time.
 `rand`, `random`, `srand`, `srandom` | One generator, which starts from `SIM_SEED`
 `statvfs` | Constant free space
 `timerfd_create`, `timerfd_settime`, `read` and `close` of such a timer | Linux only, for Svc::LinuxTimer: a timer in virtual time that one task reads. `read` of another descriptor is passed on to the C library.
@@ -217,7 +217,7 @@ A failure in such a run is therefore not an artifact of a broken schedule. The t
 A failure is repeated with the same settings and the same executable. With another executable the same seed may give another run. This holds even for the same sources in another directory or with another version string, because both appear in events and their length can shift the downlink. `tools/locate.py` finds the choice of the seed that provoked the failure. It takes the settings and the command of the failing run:
 
 ```bash
-SIM_SCRIPT=../cut.script SIM_SEED=922 SIM_CORES=2 <library>/fprime-simulated-os/Os/Simulated/tools/locate.py ./MyDeployment -a 127.0.0.1 -p 50000
+SIM_SCRIPT=../cut.script SIM_SEED=438 SIM_CORES=2 <library>/fprime-simulated-os/Os/Simulated/tools/locate.py ./MyDeployment -a 127.0.0.1 -p 50000
 ```
 
 The script repeats the run with `SIM_UNTIL`, which stops making random choices after a given call, and bisects the calls for one whose choice decides how the run ends. It prints the events that lead to this call, and the events of the run without that choice. The first difference between the two shows what provoked the failure, often a long charge that kept one task from continuing. A failure may need several such choices; the script shows one of them.
@@ -241,7 +241,6 @@ A stack overflow ends the process by a signal, without the summary line and with
 A run can be repeated only if nothing else influences it. Of the inputs that the host usually provides, these are replaced: clocks, `rand` and `random`, the order of directory entries, free space, processor load and memory use. Addresses do not enter the trace or any decision of the simulator. The following stay open:
 
 * The contents of the files and directories that the deployment reads
-* `std::chrono` on macOS, which reads the clock inside the C++ library. Svc::ChronoTime therefore shows the time of the host there, and `output` differs from run to run. `trace` stays the same unless the deployment makes a decision by this time.
 * `getpid`, `getrandom`, `arc4random`, `std::random_device`, `/dev/urandom` and code that decides by the value of an address. No component of F´ uses these.
 * Input from the console, serial ports and any other device
 

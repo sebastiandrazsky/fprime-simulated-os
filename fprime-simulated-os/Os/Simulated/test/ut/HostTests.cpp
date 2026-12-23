@@ -16,6 +16,7 @@
 #include <unistd.h>
 #include <algorithm>
 #include <cerrno>
+#include <chrono>
 #include <csignal>
 #include <cstdio>
 #include <cstdlib>
@@ -299,6 +300,12 @@ TEST(Host, ClocksShowVirtualTime) {
     EXPECT_LE(second, microseconds());
     EXPECT_LT(start, microseconds());
     EXPECT_EQ(static_cast<U64>(::time(nullptr)), microseconds() / 1000000);
+    const U64 third = microseconds();
+    const U64 system = static_cast<U64>(
+        std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count());
+    EXPECT_GE(system, third);
+    EXPECT_LE(system, microseconds());
 }
 
 TEST(Host, GeneratorsRepeatTheirSequence) {

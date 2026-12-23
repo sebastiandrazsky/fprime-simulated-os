@@ -13,6 +13,7 @@
 #include <unistd.h>
 #include <algorithm>
 #include <cerrno>
+#include <chrono>
 #include <cinttypes>
 #include <csignal>
 #include <cstdio>
@@ -783,3 +784,16 @@ ssize_t read(int descriptor, void* data, size_t size) {
 #endif
 
 }  // extern "C"
+
+#ifdef __APPLE__
+// Here the C++ library reads the clock within its own image, where the functions above do not reach
+std::chrono::system_clock::time_point std::chrono::system_clock::now() noexcept {
+    struct timespec precise;
+    (void)clock_gettime(CLOCK_REALTIME, &precise);
+    return time_point(seconds(precise.tv_sec) + microseconds(precise.tv_nsec / 1000));
+}
+
+std::chrono::steady_clock::time_point std::chrono::steady_clock::now() noexcept {
+    return time_point(system_clock::now().time_since_epoch());
+}
+#endif

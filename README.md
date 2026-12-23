@@ -40,9 +40,8 @@ SIM_SCRIPT=cut.script lib/fprime-simulated-os/fprime-simulated-os/Os/Simulated/t
 `seeds.sh` prints one line for each run that failed, had no connection at the end or ended with a silent link. This is the output on macOS for a deployment as `fprime-util new --deployment` creates it, with F´ at ea3fc9362f0:
 
 ```
-seed 720: exit code 0, end="exit" link=STALLED
-seed 922: exit code 134, end="signal 6" link=unfinished Assert: ".../fprime/Svc/ComAggregator/ComAggregator.cpp:225"
-seed 1550: exit code 134, end="signal 6" link=unfinished Assert: ".../fprime/Svc/ComAggregator/ComAggregator.cpp:225"
+seed 438: exit code 0, end="exit" link=STALLED
+seed 638: exit code 0, end="exit" link=STALLED
 ...
 5 of 2000 seeds
 ```
@@ -53,21 +52,17 @@ To repeat one, start the deployment with the same settings in an empty directory
 
 ```
 $ mkdir run && cd run
-$ SIM_SCRIPT=../cut.script SIM_SEED=922 ../build-fprime-simulated/bin/Darwin/MyProject_MyDeployment -a 127.0.0.1 -p 50000
+$ SIM_SCRIPT=../cut.script SIM_SEED=438 ../build-fprime-simulated/bin/Darwin/MyProject_MyDeployment -a 127.0.0.1 -p 50000
 ...
-Assert: ".../fprime/Svc/ComAggregator/ComAggregator.cpp:225"
-SIM AT point=4122 time=12262932848 task=5 name=ComCcsds.aggregator last=D on timer
-SIM   main (task 0) waits in D for timer since 12166574496
-...
-SIM seed=922 cores=2 mode=fifo policy=legal ... trace=d2865614d33f27b2 ... virtual=12.262932848 end="signal 6" ...
+SIM seed=438 cores=2 mode=fifo policy=legal ... trace=f36bcb7aa2075c5c ... virtual=27.339806972 end="exit" link=STALLED ... worstgap=16.097
 ```
 
-`trace` is a hash of every call the tasks made. It is the same each time, and `SIM_TRACE=<file>` writes the calls themselves. A seed is tied to the executable: after a change of the sources, or on another host, it may give another run. On Ubuntu the same command finds only seed 950, an assertion in `Svc.ComAggregator`, and `1 of 2000 seeds`.
+`trace` is a hash of every call the tasks made. It is the same each time, and `SIM_TRACE=<file>` writes the calls themselves. A seed is tied to the executable: after a change of the sources, or on another host, it may give another run. On Ubuntu the same command finds seed 950, an assertion in `Svc.ComAggregator`, and `1 of 2000 seeds`.
 
 `tools/locate.py` finds the random choice that provoked the failure. It is started like the deployment:
 
 ```bash
-SIM_SCRIPT=../cut.script SIM_SEED=922 ../lib/fprime-simulated-os/fprime-simulated-os/Os/Simulated/tools/locate.py \
+SIM_SCRIPT=../cut.script SIM_SEED=438 ../lib/fprime-simulated-os/fprime-simulated-os/Os/Simulated/tools/locate.py \
     ../build-fprime-simulated/bin/Darwin/MyProject_MyDeployment -a 127.0.0.1 -p 50000
 ```
 
@@ -81,7 +76,6 @@ The [design document](fprime-simulated-os/Os/Simulated/docs/sdd.md) describes th
 - The only modeled device is a TCP client. TCP servers, UDP, serial ports and interrupts are not. A UDP socket ends the run with an error message. A TCP server gets no connection, and `link=NONE` tells so.
 - Defects that depend on input data or faults rather than on order are found as well by a run in a fixed order (`SIM_POLICY=fixed`).
 - Only tasks that were started with `Os::Task` may run. CPU affinity is ignored.
-- On macOS `Svc.ChronoTime` shows the time of the host, so the time stamps of events differ between two runs of one seed.
 
 ## Related Work
 
