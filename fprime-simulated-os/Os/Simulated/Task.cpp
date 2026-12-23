@@ -1,6 +1,8 @@
 // ======================================================================
 // \title fprime-simulated-os/Os/Simulated/Task.cpp
 // \brief simulated implementation of Os::Task
+//
+// Derived from the Os implementations of F Prime (https://github.com/nasa/fprime) and changed for this library.
 // ======================================================================
 #include <Fw/Types/Assert.hpp>
 #include <Os/Posix/Models/FppConstantsAc.hpp>

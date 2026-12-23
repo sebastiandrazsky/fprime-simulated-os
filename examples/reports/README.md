@@ -1,6 +1,6 @@
 # Reports of Unlucky Orders as Tests
 
-From 2025-06-23 to 2026-12-22, issues, pull requests and review comments of nasa/fprime reported 50 defects between threads, without two that this project had worked on (#6276, #6572). In 12 of them a second task has to act while a call of the first one is in progress or while it sleeps in one. Each of these has a directory here with a test. The other 38 have none: 15 need an unlucky order of whole calls, which a test on one thread can arrange, 18 are data races, which this library cannot show, and 5 need hardware or a service that it lacks.
+A search of the issues, pull requests and review comments of nasa/fprime from 2025-06-23 to 2026-12-22 gave 50 defects between threads. Two that I had worked on before (#6276, #6572) are not counted. The list is not in this repository. In 12 of them a second task has to act while a call of the first one is in progress or while it sleeps in one. Each of these has a directory here with a test. The other 38 have none: 15 need an unlucky order of whole calls, which a test on one thread can arrange, 18 are data races, which this library cannot show, and 5 need hardware or a service that it lacks.
 
 The code under test has no hook and no added delay. If the defect is fixed on `devel`, `before.sh` brings the old code back. If `devel` still has it, a patch removes it.
 
@@ -8,7 +8,7 @@ The code under test has no hook and no added delay. If the defect is fixed on `d
 examples/reports/run.py <F´ checkout> <new directory> 3993
 ```
 
-This builds the test in a clone below the new directory, runs 2,000 seeds on 1, 2 and 3 cores with the defect and without it, and prints the counts. It needs the Python packages of F´ in `PATH` and a checkout with its history. On macOS the new directory must not be below `/tmp`, because F´ does not build there. Several reports or `all` can be given. To repeat a run:
+This builds the test in a clone below the new directory, runs 2,000 seeds on 1, 2 and 3 cores with the defect and without it, and prints the counts. It needs the Python packages of F´ in `PATH` and a checkout of F´ ea3fc9362f0 with its history. With a later version a patch may not apply, and a failure whose line number has moved is counted as `in another way`. On macOS the new directory must not be below `/tmp`, because F´ does not build there. Several reports or `all` can be given. To repeat a run:
 
 ```bash
 SIM_SEED=13 SIM_CORES=2 <new directory>/3993-before

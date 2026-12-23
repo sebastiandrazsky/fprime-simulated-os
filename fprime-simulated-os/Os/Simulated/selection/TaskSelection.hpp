@@ -4,6 +4,7 @@
 //
 // Supplied as one of the CONFIGURATION_HEADERS of the implementation module: the build system places this file at
 // config/TaskSelection.hpp when that implementation is chosen, as it is with FPRIME_USE_SIMULATED_OS.
+// Derived from Os/Posix/selection/TaskSelection.hpp of F Prime and changed for this library.
 // ======================================================================
 #ifndef CONFIG_TASKSELECTION_HPP
 #define CONFIG_TASKSELECTION_HPP

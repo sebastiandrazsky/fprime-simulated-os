@@ -3,6 +3,8 @@
 #
 # Os implementations that run a deployment in virtual time under a seeded schedule: see docs/sdd.md. They are chosen
 # for the whole build with -DFPRIME_USE_SIMULATED_OS=ON and never otherwise.
+#
+# Derived from the build files of F Prime (https://github.com/nasa/fprime) and changed for this library.
 ####
 restrict_platforms(Posix)
 add_custom_target("${FPRIME_CURRENT_MODULE}")

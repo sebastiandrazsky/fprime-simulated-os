@@ -1,6 +1,8 @@
 // ======================================================================
 // \title fprime-simulated-os/Os/Simulated/Directory.hpp
 // \brief definitions of simulated implementation of Os::Directory
+//
+// Derived from the Os implementations of F Prime (https://github.com/nasa/fprime) and changed for this library.
 // ======================================================================
 #ifndef OS_SIMULATED_DIRECTORY_HPP
 #define OS_SIMULATED_DIRECTORY_HPP

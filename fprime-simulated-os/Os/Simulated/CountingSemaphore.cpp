@@ -1,6 +1,8 @@
 // ======================================================================
 // \title fprime-simulated-os/Os/Simulated/CountingSemaphore.cpp
 // \brief simulated implementation of Os::CountingSemaphore
+//
+// Derived from the Os implementations of F Prime (https://github.com/nasa/fprime) and changed for this library.
 // ======================================================================
 #include <fprime-simulated-os/Os/Simulated/CountingSemaphore.hpp>
 #include <limits>

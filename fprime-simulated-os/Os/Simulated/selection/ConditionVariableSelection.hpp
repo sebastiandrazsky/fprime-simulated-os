@@ -4,6 +4,7 @@
 //
 // Supplied as one of the CONFIGURATION_HEADERS of the implementation module: the build system places this file at
 // config/ConditionVariableSelection.hpp when that implementation is chosen, as it is with FPRIME_USE_SIMULATED_OS.
+// Derived from Os/Posix/selection/ConditionVariableSelection.hpp of F Prime and changed for this library.
 // ======================================================================
 #ifndef CONFIG_CONDITIONVARIABLESELECTION_HPP
 #define CONFIG_CONDITIONVARIABLESELECTION_HPP

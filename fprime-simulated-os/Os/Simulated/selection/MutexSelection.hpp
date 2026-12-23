@@ -4,6 +4,7 @@
 //
 // Supplied as one of the CONFIGURATION_HEADERS of the implementation module: the build system places this file at
 // config/MutexSelection.hpp when that implementation is chosen, as it is with FPRIME_USE_SIMULATED_OS.
+// Derived from Os/Posix/selection/MutexSelection.hpp of F Prime and changed for this library.
 // ======================================================================
 #ifndef CONFIG_MUTEXSELECTION_HPP
 #define CONFIG_MUTEXSELECTION_HPP

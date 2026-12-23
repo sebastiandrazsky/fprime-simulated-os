@@ -1,6 +1,8 @@
 // ======================================================================
 // \title fprime-simulated-os/Os/Simulated/File.cpp
 // \brief simulated implementation of Os::File
+//
+// Derived from the Os implementations of F Prime (https://github.com/nasa/fprime) and changed for this library.
 // ======================================================================
 #include <fprime-simulated-os/Os/Simulated/File.hpp>
 #include <fprime-simulated-os/Os/Simulated/Host.hpp>

@@ -147,7 +147,7 @@ Variable | Meaning | Default
 `SIM_PCT` | For `pct`: one more than the number of rank changes | 3
 `SIM_PCT_STEPS` | For `pct`: number of calls among which the changes are drawn. Take the `points` of a run. | 100000
 `SIM_SCRIPT` | Script of the ground station | A ground station that accepts every connection, reads everything and does nothing else. The run ends only if the deployment ends by itself.
-`SIM_DOWN` | File that receives the downlink: time in microseconds and bytes in hexadecimal | None
+`SIM_DOWN` | File that receives the downlink: time in microseconds and bytes in hexadecimal. Needs `SIM_SCRIPT`. | None
 `SIM_TRACE` | File that receives the trace | None
 `SIM_UNTIL` | Continue as `fixed` after this many calls | Never
 `SIM_BACKEND` | `fiber` or `thread` | See [section 3](#3-modules)

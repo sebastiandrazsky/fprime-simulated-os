@@ -1,6 +1,8 @@
 // ======================================================================
 // \title fprime-simulated-os/Os/Simulated/test/ut/RawTimeTests.cpp
 // \brief runs the common Os::RawTime tests in virtual time
+//
+// Derived from Os/Posix/test/ut/PosixRawTimeTests.cpp of F Prime and changed for this library.
 // ======================================================================
 #include <gtest/gtest.h>
 #include "Os/Posix/RawTime.hpp"
