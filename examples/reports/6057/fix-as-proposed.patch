@@ -1,0 +1,19 @@
+diff --git a/Drv/Ip/SocketComponentHelper.cpp b/Drv/Ip/SocketComponentHelper.cpp
+index fd7fa0d..139a0a6 100644
+--- a/Drv/Ip/SocketComponentHelper.cpp
++++ b/Drv/Ip/SocketComponentHelper.cpp
+@@ -145,7 +145,13 @@ SocketIpStatus SocketComponentHelper::send(const U8* const data, const FwSizeTyp
+     }
+     status = this->getSocketHandler().send(descriptor, data, size);
+     if (status == SOCK_DISCONNECTED) {
+-        this->close();
++        // Close only the connection that failed: another task may have established a new one in the meantime
++        Os::ScopeLock scopedLock(this->m_lock);
++        if (this->m_descriptor.fd == descriptor.fd) {
++            this->getSocketHandler().close(this->m_descriptor);
++            this->m_descriptor.fd = -1;
++            this->m_open = OpenState::NOT_OPEN;
++        }
+     }
+     return status;
+ }

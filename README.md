@@ -68,6 +68,10 @@ SIM_SCRIPT=../cut.script SIM_SEED=438 ../lib/fprime-simulated-os/fprime-simulate
 
 The [design document](fprime-simulated-os/Os/Simulated/docs/sdd.md) describes the execution model, all settings, the actions of the ground station and the trace.
 
+## Examples
+
+[examples/reports](examples/reports/README.md) has tests for 12 defects between threads that were reported to F´, and a script that runs them with and without the defect. It also shows how to write such a test for components or Os services without a deployment.
+
 ## Limits
 
 - It replaces neither the thread sanitizer nor a run on the target. Code between two calls of the Os layer is never interrupted, and memory is sequentially consistent, so data races stay invisible. Neither this library nor the thread sanitizer finds an error that needs another task between two atomic operations, as in a queue without locks.
@@ -87,4 +91,4 @@ The [design document](fprime-simulated-os/Os/Simulated/docs/sdd.md) describes th
 
 ## License
 
-Apache-2.0, as F´. See [LICENSE.txt](LICENSE.txt) and [NOTICE.txt](NOTICE.txt). The headers and sources of the Os implementations, the selection headers and the build files were derived from those of F´, Copyright (c) California Institute of Technology.
+Apache-2.0, as F´. See [LICENSE.txt](LICENSE.txt) and [NOTICE.txt](NOTICE.txt). The headers and sources of the Os implementations, the selection headers and the build files were derived from those of F´, Copyright (c) California Institute of Technology. The patches in `examples/reports` quote F´ too.

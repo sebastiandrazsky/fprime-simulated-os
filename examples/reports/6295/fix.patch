@@ -1,0 +1,20 @@
+diff --git a/Os/Generic/PriorityMemQueue.cpp b/Os/Generic/PriorityMemQueue.cpp
+index 11cbdde..838e9f6 100644
+--- a/Os/Generic/PriorityMemQueue.cpp
++++ b/Os/Generic/PriorityMemQueue.cpp
+@@ -169,6 +169,15 @@ void PriorityMemQueueHandle::enablePriority(FwQueuePriorityType priority) {
+     // MEMORY ORDERING: seq_cst for control path operations ensures total ordering
+     // Atomic update of priority mask using fetch_or with seq_cst (control path)
+     (void)this->m_priorityMask.fetch_or(priorityBitMask(priority), std::memory_order_seq_cst);
++
++    // A receiver that skipped this priority may have spent the credits of its messages: let it look again.
++    // A credit too many only makes a later receive scan once more.
++    const I8 index = this->getPriorityIndex(priority);
++    if ((index >= 0) && (this->m_notEmptySem != nullptr) && this->m_atomicQueues[index].isCreated() &&
++        (this->m_atomicQueues[index].getSize() > 0)) {
++        const Os::CountingSemaphoreInterface::Status status = this->m_notEmptySem->post();
++        FW_ASSERT(status == Os::CountingSemaphoreInterface::Status::OP_OK, static_cast<FwAssertArgType>(status));
++    }
+ }
+ 
+ void PriorityMemQueueHandle::disablePriority(FwQueuePriorityType priority) {

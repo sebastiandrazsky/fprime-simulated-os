@@ -1,0 +1,56 @@
+diff --git a/Drv/Ip/SocketComponentHelper.cpp b/Drv/Ip/SocketComponentHelper.cpp
+index fd7fa0d..931a3d2 100644
+--- a/Drv/Ip/SocketComponentHelper.cpp
++++ b/Drv/Ip/SocketComponentHelper.cpp
+@@ -76,6 +76,7 @@ SocketIpStatus SocketComponentHelper::open() {
+             Os::ScopeLock scopeLock(m_lock);
+             if (Drv::SOCK_SUCCESS == status) {
+                 this->m_descriptor = descriptor;
++                this->m_connection++;
+                 this->m_open = OpenState::OPEN;
+             } else {
+                 this->m_open = OpenState::NOT_OPEN;
+@@ -129,6 +130,7 @@ SocketIpStatus SocketComponentHelper::send(const U8* const data, const FwSizeTyp
+     SocketIpStatus status = SOCK_SUCCESS;
+     this->m_lock.lock();
+     SocketDescriptor descriptor = this->m_descriptor;
++    U32 connection = this->m_connection;
+     this->m_lock.unlock();
+     // Prevent transmission before connection, or after a disconnect
+     if (descriptor.fd == -1) {
+@@ -138,6 +140,7 @@ SocketIpStatus SocketComponentHelper::send(const U8* const data, const FwSizeTyp
+             // Refresh local copy after reopen
+             this->m_lock.lock();
+             descriptor = this->m_descriptor;
++            connection = this->m_connection;
+             this->m_lock.unlock();
+         } else {
+             return reconnectStat;
+@@ -145,7 +148,14 @@ SocketIpStatus SocketComponentHelper::send(const U8* const data, const FwSizeTyp
+     }
+     status = this->getSocketHandler().send(descriptor, data, size);
+     if (status == SOCK_DISCONNECTED) {
+-        this->close();
++        // Close only the connection that failed: another task may have established a new one in the meantime.
++        // The descriptor alone does not tell, because the new connection usually gets the number of the old one.
++        Os::ScopeLock scopedLock(this->m_lock);
++        if ((this->m_connection == connection) && (this->m_descriptor.fd == descriptor.fd)) {
++            this->getSocketHandler().close(this->m_descriptor);
++            this->m_descriptor.fd = -1;
++            this->m_open = OpenState::NOT_OPEN;
++        }
+     }
+     return status;
+ }
+diff --git a/Drv/Ip/SocketComponentHelper.hpp b/Drv/Ip/SocketComponentHelper.hpp
+index 7a82d84..5849c88 100644
+--- a/Drv/Ip/SocketComponentHelper.hpp
++++ b/Drv/Ip/SocketComponentHelper.hpp
+@@ -278,6 +278,7 @@ class SocketComponentHelper {
+   protected:
+     bool m_reopen = true;  //!< Force reopen on disconnect
+     SocketDescriptor m_descriptor;
++    U32 m_connection = 0;  //!< Number of the connection that the descriptor belongs to
+ 
+     // Read/recv
+     Os::Task m_task;

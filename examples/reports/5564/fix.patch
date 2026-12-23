@@ -1,0 +1,26 @@
+diff --git a/Os/Generic/Types/AtomicQueue.cpp b/Os/Generic/Types/AtomicQueue.cpp
+index 21d2882a8e1..64e2f871ac1 100644
+--- a/Os/Generic/Types/AtomicQueue.cpp
++++ b/Os/Generic/Types/AtomicQueue.cpp
+@@ -232,9 +232,8 @@ bool AtomicQueue::enqueueBlocking(const U8* buffer, FwSizeType size, bool blockI
+ 
+     // Wait-first pattern: reserve slot via semaphore, then enqueue
+     // This prevents semaphore count drift under contention
+-    for (FwSizeType attempt = 0; attempt < MAX_CAS_RETRIES; ++attempt) {
+-        FW_ASSERT(attempt < MAX_CAS_RETRIES, static_cast<FwAssertArgType>(attempt));
+-
++    // The caller asked to block: another sender that takes the slot is no reason to give up
++    while (true) {
+         // Reserve a slot by waiting on semaphore (blocks until space available)
+         Os::CountingSemaphoreInterface::Status status = this->m_notFullSem->wait();
+         FW_ASSERT(status == Os::CountingSemaphoreInterface::Status::OP_OK, static_cast<FwAssertArgType>(status));
+@@ -250,9 +249,6 @@ bool AtomicQueue::enqueueBlocking(const U8* buffer, FwSizeType size, bool blockI
+         status = this->m_notFullSem->post();
+         FW_ASSERT(status == Os::CountingSemaphoreInterface::Status::OP_OK, static_cast<FwAssertArgType>(status));
+     }
+-
+-    // Exceeded retry limit (should never happen in practice)
+-    return false;
+ }
+ 
+ bool AtomicQueue::dequeue(U8* buffer, FwSizeType capacity, FwSizeType& actualSize) {

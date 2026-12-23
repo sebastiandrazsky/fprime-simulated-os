@@ -1,0 +1,14 @@
+diff --git a/Drv/Ip/SocketComponentHelper.cpp b/Drv/Ip/SocketComponentHelper.cpp
+index fd7fa0d..6a60a5c 100644
+--- a/Drv/Ip/SocketComponentHelper.cpp
++++ b/Drv/Ip/SocketComponentHelper.cpp
+@@ -144,7 +144,8 @@ SocketIpStatus SocketComponentHelper::send(const U8* const data, const FwSizeTyp
+         }
+     }
+     status = this->getSocketHandler().send(descriptor, data, size);
+-    if (status == SOCK_DISCONNECTED) {
++    // The read task owns the descriptor: it finds the connection lost too, and nobody may close it under a recv
++    if ((status == SOCK_DISCONNECTED) && (this->m_task.getState() != Os::Task::State::RUNNING)) {
+         this->close();
+     }
+     return status;

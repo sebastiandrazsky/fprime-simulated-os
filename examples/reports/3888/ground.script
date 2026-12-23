@@ -1,0 +1,6 @@
+# the ground closes the connection every 500 ms and accepts the next one at once
+500000 close 0
+1000000 close 0
+1500000 close 0
+2000000 close 0
+2500000 close 0

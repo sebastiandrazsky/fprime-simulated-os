@@ -1,0 +1,6 @@
+#!/bin/sh
+# Takes the place of cargo in the build of Svc.WasmSequencer: archives interpreter.c instead of the Rust interpreter
+[ "$1" = --version ] && echo "cargo 1.87.0" && exit
+for directory; do :; done # the last argument is the target directory
+mkdir -p "$directory/none/debug" && cd "$directory/none/debug" &&
+    cc -c -o interpreter.o "$(dirname "$0")/interpreter.c" && ar rcs libfprime_spacewasm.a interpreter.o
